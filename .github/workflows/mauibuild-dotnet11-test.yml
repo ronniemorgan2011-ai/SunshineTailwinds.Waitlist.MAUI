@@ -1,9 +1,7 @@
 name: MAUI Build Deployment (.NET 11 Test)
 
 on:
-  push:
-    branches: [ master ]
-  workflow_dispatch:
+ workflow_dispatch:
 
 jobs:
   build:
