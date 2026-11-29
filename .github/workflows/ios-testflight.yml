@@ -1,4 +1,4 @@
-name: MAUI iOS TestFlight
+name: TestFlight Deployment
 
 on:
   workflow_dispatch:
