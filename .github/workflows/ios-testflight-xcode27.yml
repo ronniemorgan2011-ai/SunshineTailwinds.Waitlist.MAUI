@@ -1,4 +1,4 @@
-name: MAUI iOS TestFlight
+name: Xcode 27 Validation
 
 on:
   workflow_dispatch:
