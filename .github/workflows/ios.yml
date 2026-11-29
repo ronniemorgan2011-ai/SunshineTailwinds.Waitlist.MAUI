@@ -1,4 +1,4 @@
-name: MAUI iOS Build
+name: MAUI Build Check
 
 on:
   push:
