@@ -51,11 +51,9 @@ public partial class MainPage : ContentPage
 
     private void RefreshBindings()
     {
-        BindingContext = null;
-        BindingContext = _viewModel;
-
         SeatingChart.RefreshChart();
     }
+
     private void AddGuest_Clicked(
      object? sender,
      EventArgs e)
