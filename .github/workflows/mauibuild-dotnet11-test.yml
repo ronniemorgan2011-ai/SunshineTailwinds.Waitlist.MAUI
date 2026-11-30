@@ -3,6 +3,10 @@ name: MAUI Build Deployment (.NET 11 Test)
 on:
  workflow_dispatch:
 
+ push:
+  branches:
+   -feature/dotnet11-upgrade
+
 jobs:
   build:
     runs-on: macos-15
