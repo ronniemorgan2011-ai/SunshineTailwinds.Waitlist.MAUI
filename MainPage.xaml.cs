@@ -51,6 +51,7 @@ public partial class MainPage : ContentPage
 
     private void RefreshBindings()
     {
+        _viewModel.LoadGuests();
         SeatingChart.RefreshChart();
     }
 

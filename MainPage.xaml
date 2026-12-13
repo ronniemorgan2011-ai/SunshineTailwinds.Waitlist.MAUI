@@ -165,7 +165,8 @@
                                     <Label
                         Grid.Column="3"
                         Text="{Binding TimeAdded}"
-                        FontSize="16" />
+                        FontSize="16"
+                        LineBreakMode="NoWrap" />
 
                                     <Border
                     Grid.Column="4"
