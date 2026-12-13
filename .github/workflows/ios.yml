@@ -21,9 +21,8 @@ jobs:
         with:
           xcode-version: '26.0'
 
-      - name: Update Workloads
+      - name: Install MAUI Workloads
         run: |
-          dotnet workload update
           dotnet workload install maui
       
       - name: Install Apple Certificate
