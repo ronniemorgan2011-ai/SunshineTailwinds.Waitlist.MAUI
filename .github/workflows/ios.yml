@@ -29,7 +29,7 @@ jobs:
         
       - name: Install MAUI Workloads
         run: |
-          dotnet workload install maui-ios
+          dotnet workload install maui
       
       - name: Install Apple Certificate
         env:
