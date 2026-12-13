@@ -21,9 +21,15 @@ jobs:
         with:
           xcode-version: '26.0'
 
+      - name: Show .NET Info
+        run: |
+          dotnet --info
+          dotnet --list-sdks
+          dotnet --list-runtimes
+        
       - name: Install MAUI Workloads
         run: |
-          dotnet workload install maui-ios --skip-manifest-update
+          dotnet workload install maui-ios
       
       - name: Install Apple Certificate
         env:
