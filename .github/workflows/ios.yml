@@ -1,4 +1,4 @@
-name: MAUI iOS Build
+name: MAUI Build Check
 
 on:
   push:
@@ -21,9 +21,11 @@ jobs:
         with:
           xcode-version: '26.0'
 
-      - name: Install MAUI workload
-        run: dotnet workload install maui
-
+      - name: Update Workloads
+        run: |
+          dotnet workload update
+          dotnet workload install maui
+      
       - name: Install Apple Certificate
         env:
           IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
