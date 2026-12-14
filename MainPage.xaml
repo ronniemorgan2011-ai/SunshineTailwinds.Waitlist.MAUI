@@ -173,7 +173,7 @@
                     Grid.Column="4"
                     BackgroundColor="{Binding StatusColor}"
                     StrokeThickness="0"
-                    Padding="4">
+                    Padding="0">
 
                                         <Label
                         Text="{Binding Status}"
