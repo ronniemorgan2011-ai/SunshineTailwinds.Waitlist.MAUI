@@ -29,8 +29,6 @@ public partial class MainPage : ContentPage
             TimeSpan.FromMinutes(1),
             () =>
             {
-                _viewModel.LoadGuests();
-
                 RefreshBindings();
 
                 return true;
