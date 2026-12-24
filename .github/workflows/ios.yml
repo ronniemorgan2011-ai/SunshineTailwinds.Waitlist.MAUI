@@ -16,6 +16,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Show Available Xcode Versions
+        run: |
+          ls -d /Applications/Xcode*.app
+          xcodebuild -version
+          
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@v1
         with:
