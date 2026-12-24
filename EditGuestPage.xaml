@@ -46,20 +46,27 @@
             </HorizontalStackLayout>
 
             <VerticalStackLayout
-    x:Name="ReservationLayout"
-    IsVisible="False">
+            x:Name="ReservationLayout"
+            IsVisible="False">
 
                 <Label
-        Text="Reservation Time" />
+                Text="Reservation Time" />
 
                 <TimePicker
-        x:Name="reservationTimePicker" />
+                x:Name="reservationTimePicker" />
 
             </VerticalStackLayout>
 
             <Button
-    Text="Save Changes"
-    Clicked="Save_Clicked" />
+                Text="Save Changes"
+                Clicked="Save_Clicked" />
+
+            <Button
+                Text="Cancel"
+                Clicked="Cancel_Clicked"
+                BackgroundColor="#757575"
+                TextColor="White"
+                WidthRequest="120" />
 
         </VerticalStackLayout>
         

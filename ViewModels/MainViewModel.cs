@@ -95,18 +95,14 @@ public class MainViewModel : INotifyPropertyChanged
 
     public void LoadGuests()
     {
-        Guests.Clear();
-
         var allGuests = _database.GetGuests();
 
-        // Auto close Orders In guests after 2 hours
+        // Automatically close Orders In guests after 2 hours
         foreach (var guest in allGuests)
         {
             bool autoClose =
-                guest.Status == "Orders In"
-                &&
-                guest.OrdersInDate.HasValue
-                &&
+                guest.Status == "Orders In" &&
+                guest.OrdersInDate.HasValue &&
                 DateTime.Now - guest.OrdersInDate.Value >
                 TimeSpan.FromHours(2);
 
@@ -117,33 +113,92 @@ public class MainViewModel : INotifyPropertyChanged
             }
         }
 
-        // Reload after auto-closing
+        // Retrieve the latest guest information
         allGuests = _database.GetGuests();
 
-        var reservations =
-            allGuests
-                .Where(g => g.Status == "Reserved")
-                .OrderBy(g => g.ReservationDateTime);
+        var orderedGuests = allGuests
+            .Where(g => g.Status == "Reserved")
+            .OrderBy(g => g.ReservationDateTime)
+            .Concat(
+                allGuests
+                    .Where(g => g.Status != "Reserved")
+                    .OrderBy(g => g.SortOrder))
+            .ToList();
 
-        var regularGuests =
-            allGuests
-                .Where(g => g.Status != "Reserved")
-                .OrderBy(g => g.SortOrder);
-
-        foreach (var guest in reservations)
+        // Remove guests no longer in the database
+        for (int i = Guests.Count - 1; i >= 0; i--)
         {
-            Guests.Add(guest);
+            if (!orderedGuests.Any(g => g.Id == Guests[i].Id))
+            {
+                Guests.RemoveAt(i);
+            }
         }
 
-        foreach (var guest in regularGuests)
+        // Update guests without clearing the collection
+        for (int i = 0; i < orderedGuests.Count; i++)
         {
-            Guests.Add(guest);
+            var updatedGuest = orderedGuests[i];
+
+            int existingIndex = -1;
+
+            for (int j = 0; j < Guests.Count; j++)
+            {
+                if (Guests[j].Id == updatedGuest.Id)
+                {
+                    existingIndex = j;
+                    break;
+                }
+            }
+
+            // Add a new guest
+            if (existingIndex == -1)
+            {
+                Guests.Insert(i, updatedGuest);
+                continue;
+            }
+
+            // Move existing guest into the correct position
+            if (existingIndex != i)
+            {
+                Guests.Move(existingIndex, i);
+            }
+
+            var existingGuest = Guests[i];
+
+            // Replace only when guest information changed
+            bool hasChanged =
+                existingGuest.GuestName != updatedGuest.GuestName ||
+                existingGuest.Adults != updatedGuest.Adults ||
+                existingGuest.Children != updatedGuest.Children ||
+                existingGuest.HighChairRequired != updatedGuest.HighChairRequired ||
+                existingGuest.Status != updatedGuest.Status ||
+                existingGuest.TableNumber != updatedGuest.TableNumber ||
+                existingGuest.TimeAdded != updatedGuest.TimeAdded ||
+                existingGuest.TimeAddedDate != updatedGuest.TimeAddedDate ||
+                existingGuest.OrdersInDate != updatedGuest.OrdersInDate ||
+                existingGuest.ReservationDateTime != updatedGuest.ReservationDateTime ||
+                existingGuest.SortOrder != updatedGuest.SortOrder;
+
+            if (hasChanged)
+            {
+                Guests[i] = updatedGuest;
+            }
         }
+
+        // Preserve the selected guest when possible
+        if (SelectedGuest != null)
+        {
+            int selectedId = SelectedGuest.Id;
+
+            SelectedGuest = Guests.FirstOrDefault(
+                g => g.Id == selectedId);
+        }
+
+        // Update summary information
         OnPropertyChanged(nameof(WaitingCount));
         OnPropertyChanged(nameof(SeatedCount));
         OnPropertyChanged(nameof(GuestCount));
         OnPropertyChanged(nameof(OccupiedCount));
-        OnPropertyChanged(nameof(SelectedGuest));
         OnPropertyChanged(nameof(CurrentWaitMinutes));
         OnPropertyChanged(nameof(LongestWaitMinutes));
     }

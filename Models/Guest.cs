@@ -1,20 +1,94 @@
 ﻿using SQLite;
 using Microsoft.Maui.Graphics;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
 
 namespace SunshineTailwinds.Waitlist.MAUI.Models;
 
-public class Guest
+public class Guest : INotifyPropertyChanged
 {
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    protected void OnPropertyChanged(
+        [CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(
+            this,
+            new PropertyChangedEventArgs(propertyName));
+    }
     [PrimaryKey, AutoIncrement]
     public int Id { get; set; }
 
-    public string GuestName { get; set; } = "";
+    private string _guestName = "";
 
-    public int Adults { get; set; }
+    public string GuestName
+    {
+        get => _guestName;
 
-    public int Children { get; set; }
+        set
+        {
+            if (_guestName == value)
+                return;
 
-    public bool HighChairRequired { get; set; }
+            _guestName = value;
+
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(GuestDisplay));
+        }
+    }
+
+    private int _adults;
+
+    public int Adults
+    {
+        get => _adults;
+
+        set
+        {
+            if (_adults == value)
+                return;
+
+            _adults = value;
+
+            OnPropertyChanged();
+        }
+    }
+
+    private int _children;
+
+    public int Children
+    {
+        get => _children;
+
+        set
+        {
+            if (_children == value)
+                return;
+
+            _children = value;
+
+            OnPropertyChanged();
+        }
+    }
+
+    private bool _highChairRequired;
+
+    public bool HighChairRequired
+    {
+        get => _highChairRequired;
+
+        set
+        {
+            if (_highChairRequired == value)
+                return;
+
+            _highChairRequired = value;
+
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(HighChairDisplay));
+            OnPropertyChanged(nameof(GuestDisplay));
+        }
+    }
 
     public string Status { get; set; } = "Waiting";
 

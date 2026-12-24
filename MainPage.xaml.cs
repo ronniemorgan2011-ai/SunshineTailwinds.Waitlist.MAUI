@@ -1,4 +1,5 @@
 ﻿using SunshineTailwinds.Waitlist.MAUI.Models;
+using SunshineTailwinds.Waitlist.MAUI.Services;
 using SunshineTailwinds.Waitlist.MAUI.ViewModels;
 
 namespace SunshineTailwinds.Waitlist.MAUI;
@@ -6,6 +7,9 @@ namespace SunshineTailwinds.Waitlist.MAUI;
 public partial class MainPage : ContentPage
 {
     private MainViewModel _viewModel;
+    private int _firstVisibleGuestIndex = 0;
+    private int? _firstVisibleGuestId;
+    private bool _isRefreshingWaitlist = false;
 
     public MainPage()
     {
@@ -45,7 +49,6 @@ public partial class MainPage : ContentPage
 
         SeatingChart.ParentPage = this;
     }
-
 
     private void RefreshBindings()
     {
@@ -274,13 +277,12 @@ public partial class MainPage : ContentPage
                 break;
 
             case "Edit Entry":
-
                 await Task.Delay(250);
 
                 await Navigation.PushModalAsync(
                     new EditGuestPage(
                         guest,
-                        RefreshBindings));
+                        () => SeatingChart.RefreshChart()));
 
                 break;
 
@@ -326,11 +328,12 @@ public partial class MainPage : ContentPage
                         break;
 
                     case "Edit Entry":
+                        await Task.Delay(250);
 
                         await Navigation.PushModalAsync(
                             new EditGuestPage(
                                 guest,
-                                RefreshBindings));
+                                () => SeatingChart.RefreshChart()));
 
                         break;
 
@@ -366,5 +369,22 @@ public partial class MainPage : ContentPage
 
         await ShowGuestActionMenuAsync(guest);
     }
-     
+    // Track the guest currently visible in the waitlist
+    private void WaitlistCollectionView_Scrolled(
+        object? sender,
+        ItemsViewScrolledEventArgs e)
+    {
+        if (_isRefreshingWaitlist)
+            return;
+
+        if (e.FirstVisibleItemIndex < 0 ||
+            e.FirstVisibleItemIndex >= _viewModel.Guests.Count)
+            return;
+
+        _firstVisibleGuestIndex = e.FirstVisibleItemIndex;
+
+        _firstVisibleGuestId =
+            _viewModel.Guests[_firstVisibleGuestIndex].Id;
+    }
+
 }

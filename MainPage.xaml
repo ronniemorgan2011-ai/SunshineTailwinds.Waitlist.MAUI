@@ -138,11 +138,13 @@
                         Margin="0,0,0,5"/>
 
                     <CollectionView
+                        x:Name="WaitlistCollectionView"
                         HeightRequest="450"
                         Margin="0,0,0,20"
                         ItemsSource="{Binding Guests}"
                         SelectionMode="Single"
-                        SelectedItem="{Binding SelectedGuest}">
+                        SelectedItem="{Binding SelectedGuest}"
+                        Scrolled="WaitlistCollectionView_Scrolled">
 
                         <CollectionView.ItemTemplate>
 
