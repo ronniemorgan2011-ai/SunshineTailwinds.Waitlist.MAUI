@@ -16,6 +16,11 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Use .NET 10 SDK
+        run: |
+          echo '{"sdk":{"version":"10.0.405","rollForward":"disable"}}' > global.json
+          dotnet --version
+
       - name: Show Available Xcode Versions
         run: |
           ls -d /Applications/Xcode*.app
