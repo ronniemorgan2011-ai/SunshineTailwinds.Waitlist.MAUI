@@ -90,9 +90,41 @@ public class Guest : INotifyPropertyChanged
         }
     }
 
-    public string Status { get; set; } = "Waiting";
+    private string _status = "Waiting";
 
-    public string TableNumber { get; set; } = "";
+    public string Status
+    {
+        get => _status;
+
+        set
+        {
+            if (_status == value)
+                return;
+
+            _status = value;
+
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(StatusColor));
+            OnPropertyChanged(nameof(GuestDisplay));
+        }
+    }
+
+    private string _tableNumber = "";
+
+    public string TableNumber
+    {
+        get => _tableNumber;
+
+        set
+        {
+            if (_tableNumber == value)
+                return;
+
+            _tableNumber = value;
+
+            OnPropertyChanged();
+        }
+    }
 
     public string TimeAdded { get; set; } = "";
 
