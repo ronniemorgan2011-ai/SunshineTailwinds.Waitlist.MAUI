@@ -16,11 +16,11 @@ public partial class GuestActionPage : ContentPage
         PreSeatButton.Clicked += Action_Clicked;
         MoreOptionsButton.Clicked += Action_Clicked;
 
-
         CancelButton.Clicked += async (s, e) =>
         {
-            _tcs.TrySetResult(true);
             await Navigation.PopModalAsync();
+
+            _tcs.TrySetResult(true);
         };
     }
 
@@ -35,9 +35,9 @@ public partial class GuestActionPage : ContentPage
         {
             SelectedAction = button.Text;
 
-            _tcs.TrySetResult(true);
-
             await Navigation.PopModalAsync();
+
+            _tcs.TrySetResult(true);
         }
     }
 }
