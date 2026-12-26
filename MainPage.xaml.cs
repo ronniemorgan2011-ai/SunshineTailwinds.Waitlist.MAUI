@@ -162,9 +162,9 @@ public partial class MainPage : ContentPage
         if (!string.IsNullOrWhiteSpace(result))
         {
             await DisplayAlertAsync(
-    "DEBUG",
-    "SeatGuest_Clicked fired",
-    "OK");
+                "Seat Guest",
+                result,
+                "OK");
 
             return;
         }
